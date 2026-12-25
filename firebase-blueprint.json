@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account and language/location preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "Private email address (owner-only access)." },
+        "phone": { "type": "string", "description": "Private phone number (owner-only access)." },
+        "region": { "type": "string", "description": "Tanzania region selected by user." },
+        "district": { "type": "string", "description": "Tanzania district selected by user." },
+        "accountType": { "type": "string", "enum": ["customer", "business"] },
+        "preferredLanguage": { "type": "string", "enum": ["sw", "en"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "region", "district", "accountType", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Publicly discoverable digital storefront or service provider in Tanzania.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Official business or shop name." },
+        "category": { "type": "string", "description": "Marketplace category key." },
+        "description": { "type": "string", "description": "Description of products or services offered." },
+        "region": { "type": "string", "description": "Tanzania region." },
+        "district": { "type": "string", "description": "Tanzania district." },
+        "streetAddress": { "type": "string", "description": "Optional street or market location." },
+        "businessPhone": { "type": "string", "description": "Optional public business contact number." },
+        "offersDelivery": { "type": "boolean", "description": "Whether delivery is supported." },
+        "offersServices": { "type": "boolean", "description": "Whether professional services are offered." },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "listingCount": { "type": "integer", "description": "Active listing counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "name", "category", "description", "region", "district", "offersDelivery", "offersServices", "status", "listingCount", "createdAt", "updatedAt"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "Product or service advertised by a business storefront.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "listingType": { "type": "string", "enum": ["product", "service"] },
+        "category": { "type": "string" },
+        "priceTzs": { "type": "integer", "description": "Price in Tanzanian Shillings (0 for quote-on-request services)." },
+        "unit": { "type": "string", "description": "Optional unit label (e.g., pcs, kg, hour, job)." },
+        "stockQty": { "type": "integer", "description": "Optional available stock count." },
+        "region": { "type": "string" },
+        "district": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "businessName", "title", "description", "listingType", "category", "priceTzs", "region", "district", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer product order or service request with Tanzanian payment method tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "orderKind": { "type": "string", "enum": ["order", "service_request"] },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "listingId": { "type": "string" },
+        "itemTitle": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitPriceTzs": { "type": "integer" },
+        "totalTzs": { "type": "integer" },
+        "region": { "type": "string" },
+        "district": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "notes": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["mpesa", "tigopesa", "airtel_money", "halopesa", "bank_transfer", "cash_on_delivery"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "submitted", "confirmed", "refunded"] },
+        "paymentReference": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "in_progress", "completed", "cancelled"] },
+        "participantIds": { "type": "array", "description": "Exactly [customerId, sellerId]." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "orderKind", "customerId", "customerName", "sellerId", "businessId", "businessName", "itemTitle", "quantity", "unitPriceTzs", "totalTzs", "region", "district", "paymentMethod", "paymentStatus", "status", "participantIds", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct inquiry thread between a customer and a business owner.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "subject": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "sellerId", "businessId", "businessName", "subject", "participantIds", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual immutable message inside a customer-business conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "body": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "body", "participantIds", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and language/region preferences."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Public business storefronts and service providers across Tanzania."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Products and services published by business storefronts."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer product orders and service requests."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct inquiry threads between customers and sellers."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside an inquiry thread with denormalized participantIds."
+    }
+  }
+}

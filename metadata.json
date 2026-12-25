@@ -1,0 +1,6 @@
+{
+  "name": "SokoLink Tanzania",
+  "description": "Digital marketplace connecting businesses, service providers, shops, and customers across all regions and districts of Tanzania in Kiswahili and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
